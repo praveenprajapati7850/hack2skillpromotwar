@@ -30,5 +30,5 @@ Zero `any`, zero `!` non-null assertions, zero unvalidated `as` type casts, and 
 - **Oxlint (`.oxlintrc.json`)**: `npm run lint` runs `oxlint --deny-warnings` across source and test files (`react`, `typescript`, `oxc`, `jsx-a11y`, and `import` plugins; 205 rules enabled) with **0 warnings and 0 errors**.
 - **Prettier (`.prettierrc`, `.prettierignore`, `.editorconfig`)**: Enforces uniform formatting across the entire repository (`npm run format:check`).
 - **Environment Validation (`backend/src/config/env.ts`)**: All environment variables (`PORT`, `NODE_ENV`, `GEMINI_API_KEY`, `OPENAQ_API_KEY`, `APP_URL`, `ALLOWED_ORIGINS`, `TRUST_PROXY`, `LOG_LEVEL`) are parsed and validated through a Zod schema at startup.
-- **Single Package Manager**: Uses `npm` workspaces with `engines: { "node": ">=20" }` and clean `dependencies` vs `devDependencies` separation.
+- **Single Package Manager**: Uses `npm` workspaces with `engines: { "node": ">=22.22.2" }` and clean `dependencies` vs `devDependencies` separation.
 - **Concise Public JSDoc**: Exported functions, classes, hooks, and components carry one-sentence JSDoc descriptions without verbose boilerplate.

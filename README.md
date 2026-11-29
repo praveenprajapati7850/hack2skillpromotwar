@@ -43,7 +43,7 @@ vayusaathi-ai/
 
 ## Prerequisites & Setup
 
-- **Node.js** `>= 20` and **npm** `>= 10`
+- **Node.js** `>= 22.22.2` (Node 24 LTS recommended) and **npm** `>= 10`
 - Copy `.env.example` to `.env` if you want to set optional server keys (`GEMINI_API_KEY`, `OPENAQ_API_KEY`). Without keys, air quality works via Open-Meteo CAMS and the planner uses its deterministic rule-based fallback.
 
 ```bash

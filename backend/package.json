@@ -16,7 +16,7 @@
     "dev": "tsx src/server.ts",
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
-    "build": "esbuild ../api/index.ts --bundle --platform=node --format=esm --packages=external --target=node20 --outfile=dist/vercel-check.mjs",
+    "build": "esbuild ../api/index.ts --bundle --platform=node --format=esm --packages=external --target=node22 --outfile=dist/vercel-check.mjs",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "bench": "vitest bench --run"

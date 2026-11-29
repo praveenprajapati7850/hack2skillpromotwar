@@ -4,7 +4,7 @@ Thank you for helping improve VayuSaathi AI. This repository uses an npm workspa
 
 ## Prerequisites
 
-- Node.js `>= 20`
+- Node.js `>= 22.22.2` (Node 24 LTS recommended)
 - npm `>= 10`
 
 ## Local Development
