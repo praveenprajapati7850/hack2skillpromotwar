@@ -82,4 +82,18 @@ describe('Middleware & Utility Edge Cases', () => {
     stdoutSpy.mockRestore();
     stderrSpy.mockRestore();
   });
+
+  it('ignores X-Forwarded-For when trust proxy is disabled on the app', async () => {
+    const app = express();
+    app.set('trust proxy', false);
+    const limiter = createRateLimitMiddleware({ windowMs: 60_000, maxRequests: 1 });
+    app.use(limiter);
+    app.get('/ping', (_req, res) => res.json({ ok: true }));
+
+    const first = await request(app).get('/ping').set('X-Forwarded-For', '203.0.113.10');
+    const second = await request(app).get('/ping').set('X-Forwarded-For', '203.0.113.11');
+
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(429);
+  });
 });

@@ -28,7 +28,7 @@ type SampleEntry = readonly [
   string,
   number,
   number,
-  AirQualitySnapshot['cpcb']['category'],
+  AirQualitySnapshot['cpcb']['subIndices'][number]['category'],
 ];
 const SAMPLE_ITEMS: readonly SampleEntry[] = [
   ['pm25', 'PM2.5', 140, 315, 'Very Poor'],

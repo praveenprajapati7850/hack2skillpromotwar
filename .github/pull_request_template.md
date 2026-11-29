@@ -6,15 +6,12 @@
 ## Architecture & Quality Checklist
 
 - [ ] Monorepo boundaries respected (`@vayu/shared` has zero React/Express/Node runtime imports; `@vayu/frontend` never imports `@vayu/backend`).
-- [ ] Every modified/added production file is <= 200 lines and functions stay <= 40 lines.
+- [ ] Every modified/added production file is `<= 150` lines, functions stay `<= 30` lines, and nesting stays `<= 3` levels.
 - [ ] Zero `any`, zero `!` non-null assertions, zero `@ts-ignore`, zero `console.*` in production code.
-- [ ] Public functions and classes include JSDoc comments documenting parameters, return values, and time/space complexity.
+- [ ] Exported functions, classes, hooks, and components include concise one-sentence JSDoc descriptions.
 
 ## Verification Checklist
 
-- [ ] `npm run typecheck` passes with 0 errors.
-- [ ] `npm run lint` passes with 0 warnings and 0 errors.
-- [ ] `npm run format:check` passes cleanly.
-- [ ] `npm run test:coverage` passes and meets all workspace coverage thresholds (`shared >= 95% / 100% compute`, `backend >= 90% / 100% data-structures`, `frontend >= 90%`).
-- [ ] `npm run build` succeeds for frontend + backend/Vercel target.
-- [ ] Any UI changes verified for keyboard navigation, semantic landmarks, and zero `axe` violations.
+- [ ] `npm run check` (`typecheck`, `lint`, `format:check`, `test:coverage`, `build`) passes with 0 warnings and errors.
+- [ ] Enforced workspace V8 coverage thresholds pass (`>= 85%` workspace overall; `>= 95%` `shared/compute` & `backend/data-structures`).
+- [ ] Any UI changes verified for keyboard navigation, semantic landmarks, and zero `axe` violations (`npm run test:e2e`).

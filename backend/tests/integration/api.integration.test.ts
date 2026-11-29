@@ -180,4 +180,16 @@ describe('Backend Express API Integration', () => {
     expect(r3.status).toBe(429);
     expect(r3.headers['retry-after']).toBeDefined();
   });
+
+  it('returns 502 on POST /api/routine/generate when upstream air provider fails', async () => {
+    const bundle = createTestAppBundle();
+    bundle.airProvider.shouldFailWith = new Error('upstream down');
+
+    const res = await request(bundle.app)
+      .post('/api/routine/generate')
+      .send(VALID_ROUTINE_BODY);
+
+    expect(res.status).toBe(502);
+    expect(res.body.error).toContain('could not be loaded');
+  });
 });

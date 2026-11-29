@@ -81,7 +81,9 @@ export function useDailyRoutine(
   onStatusMessage?: (msg: string) => void,
 ): DailyRoutineState {
   const locationKey = `${location.id}:${location.lat}:${location.lon}`;
-  const [state, setState] = useState<ScopedRoutineState>(() => makeEmptyState(locationKey));
+  const [state, setState] = useState<ScopedRoutineState>(() =>
+    makeEmptyState(locationKey),
+  );
   const { abort, next } = useAbortControllerRef();
   const reset = useCallback(() => {
     abort();
@@ -90,7 +92,14 @@ export function useDailyRoutine(
   const generate = useCallback(async () => {
     const ctrl = next();
     setState(makeEmptyState(locationKey, true));
-    await runRoutineRequest({ location, locationKey, profile, signal: ctrl.signal, setState, onStatusMessage });
+    await runRoutineRequest({
+      location,
+      locationKey,
+      profile,
+      signal: ctrl.signal,
+      setState,
+      onStatusMessage,
+    });
   }, [location, locationKey, next, onStatusMessage, profile]);
   return { ...readScopedState(state, locationKey), generate, reset };
 }

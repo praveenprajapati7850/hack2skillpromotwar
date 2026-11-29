@@ -7,7 +7,7 @@ VayuSaathi AI is organized as a three-workspace TypeScript monorepo (`@vayu/shar
 ```mermaid
 flowchart TB
   subgraph Browser["@vayu/frontend (React 19 + Tailwind v4 SPA)"]
-    Shell["App.tsx + AppRouter (6 Feature Modules)"]
+    Shell["App.tsx (6 Feature Modules via TAB_VIEWS)"]
     Ctx["Split Contexts (AppStateContext / AppActionsContext)"]
     Search["Preset City Filter + 250ms Debounce + AbortController"]
     Client["Typed apiClient (Zod Runtime Validation)"]
@@ -29,7 +29,7 @@ flowchart TB
 
   subgraph Shared["@vayu/shared (Pure Zero-IO Domain Kernel)"]
     CPCB["CPCB NAQI Engine (Breakpoints + 24h/8h Coverage Rules)"]
-    Win["Activity Windows (Running-Sum Sliding Window + Timestamp Checks)"]
+    Win["Activity Windows (Fixed-Size Sliding Window + Timestamp Checks)"]
     Models["CADR Sizing, Indoor Scenarios, Commute CO2, Inhaled PM2.5, What-If, Stagnation"]
     Zod["Shared Zod Request/Response Contracts & Constants"]
   end
@@ -65,9 +65,9 @@ vayusaathi-ai/
 │   └── tests/                        # Unit & fast-check sanity tests
 ├── backend/                          # @vayu/backend — Express 5 + DI + bounded cache/rate-limiter
 │   ├── src/
-│   │   ├── config/                   # Zod-validated env.ts + deployment-aware trustProxy
+│   │   ├── config/                   # Zod-validated env.ts + deployment-aware trust-proxy resolution
 │   │   ├── data-structures/          # LruTtlCache, InFlightCoalescer, SlidingWindowRateLimiter, cacheKey
-│   │   ├── middleware/               # Helmet, strict CORS, rateLimit, Zod validators, errorHandler
+│   │   ├── middleware/               # Helmet, strict CORS, rateLimit, Zod validate, errorHandler
 │   │   ├── providers/                # Open-Meteo, OpenAQ, Gemini, and timeout HTTP client
 │   │   ├── routes/                   # /api/health, /api/locations, /api/air-quality, /api/routine
 │   │   ├── services/                 # Snapshot assembly, forecast alignment, routine prompt & fallback
@@ -77,7 +77,7 @@ vayusaathi-ai/
 │   └── tests/                        # In-memory fakes, unit, supertest integration, benchmarks
 └── frontend/                         # @vayu/frontend — React 19 + Tailwind CSS v4
     ├── src/
-    │   ├── app/                      # AppRouter & navConfig
+    │   ├── app/                      # navConfig metadata for the 6 tabs
     │   ├── components/               # Shared UI (ErrorBoundary, ForecastChartSvg, SectionCard) & layout
     │   ├── context/                  # Split AppStateContext + AppActionsContext + memoized selectors
     │   ├── features/                 # dashboard/, routine/, indoor-air/, commute/, what-if/, community/

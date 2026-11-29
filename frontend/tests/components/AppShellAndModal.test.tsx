@@ -57,7 +57,7 @@ describe('App Shell, Navigation, Location Modal, ErrorBoundary & Shared Componen
     const lastMobileBtn = mobileNavButtons.at(-1);
     expect(lastMobileBtn).toBeDefined();
     if (lastMobileBtn) await user.click(lastMobileBtn);
-    expect(await screen.findByText(/Room Dimensions & Sources/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Room & Source Parameters/i)).toBeInTheDocument();
 
     // Refresh button triggers fetch
     await user.click(screen.getByRole('button', { name: /Refresh air quality data/i }));

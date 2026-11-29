@@ -35,25 +35,50 @@ function FormIntro({ locationName }: { locationName: string }) {
   );
 }
 
-function CustomContextField({ profile, onUpdateProfile }: { profile: HouseholdProfile; onUpdateProfile: (next: HouseholdProfile) => void }) {
+function ContextTextarea({
+  text,
+  onChange,
+}: {
+  text: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <textarea
+      id="planner-custom-context"
+      rows={2}
+      maxLength={MAX_CONTEXT_LENGTH}
+      aria-describedby="planner-context-hint"
+      value={text}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder="e.g., School drop-off at 7:45 AM, evening walk with grandfather..."
+      className={TEXTAREA_CLS}
+    />
+  );
+}
+
+function CustomContextField({
+  profile,
+  onUpdateProfile,
+}: {
+  profile: HouseholdProfile;
+  onUpdateProfile: (next: HouseholdProfile) => void;
+}) {
   const text = profile.customContext ?? '';
-  const update = (customContext: string) => onUpdateProfile({ ...profile, customContext });
   return (
     <div>
-      <label htmlFor="planner-custom-context" className="block text-xs font-medium text-slate-800">
+      <label
+        htmlFor="planner-custom-context"
+        className="block text-xs font-medium text-slate-800"
+      >
         Optional Routine Context (max {MAX_CONTEXT_LENGTH} chars)
       </label>
-      <textarea
-        id="planner-custom-context"
-        rows={2}
-        maxLength={MAX_CONTEXT_LENGTH}
-        aria-describedby="planner-context-hint"
-        value={text}
-        onChange={(e) => update(e.target.value)}
-        placeholder="e.g., School drop-off at 7:45 AM, evening walk with grandfather..."
-        className={TEXTAREA_CLS}
+      <ContextTextarea
+        text={text}
+        onChange={(customContext) => onUpdateProfile({ ...profile, customContext })}
       />
-      <p id="planner-context-hint" className="mt-1 text-xs text-slate-600">{text.length}/{MAX_CONTEXT_LENGTH} characters</p>
+      <p id="planner-context-hint" className="mt-1 text-xs text-slate-600">
+        {text.length}/{MAX_CONTEXT_LENGTH} characters
+      </p>
     </div>
   );
 }

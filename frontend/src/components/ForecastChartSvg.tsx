@@ -67,29 +67,31 @@ function ChartToolbar(p: {
 
 function HourStrip(p: ForecastChartSvgProps) {
   return (
-    <fieldset className="mt-1 flex min-w-0 items-center gap-0.5 border-0 p-0 sm:gap-1">
+    <fieldset className="mt-2 border-0 p-0">
       <legend className="sr-only">Inspect forecast hour</legend>
-      {p.hourly.map((pt, idx) => {
-        const active = idx === p.selectedIndex;
-        const style = getCpcbStyle(pt.category);
-        const dotCls = active ? 'bg-slate-900' : 'bg-slate-300 hover:bg-slate-500';
-        const label = `${pt.hourLabel}: PM2.5 ${pt.pm25 ?? 'unknown'} µg/m³, AQI ${pt.estimatedAqi ?? 'unknown'} (${style.symbol} ${pt.category})`;
-        return (
-          <button
-            key={pt.timeIso}
-            type="button"
-            onClick={() => p.onSelectIndex(idx)}
-            aria-pressed={active}
-            aria-label={label}
-            className="flex min-h-11 flex-1 items-center justify-center rounded-sm py-3 transition-colors"
-          >
-            <span
-              aria-hidden="true"
-              className={`block h-2.5 w-full rounded-sm ${dotCls}`}
-            />
-          </button>
-        );
-      })}
+      <div className="grid grid-cols-6 gap-1 sm:grid-cols-12">
+        {p.hourly.map((pt, idx) => {
+          const active = idx === p.selectedIndex;
+          const style = getCpcbStyle(pt.category);
+          const dotCls = active ? 'bg-slate-900' : 'bg-slate-300 hover:bg-slate-500';
+          const label = `${pt.hourLabel}: PM2.5 ${pt.pm25 ?? 'unknown'} µg/m³, AQI ${pt.estimatedAqi ?? 'unknown'} (${style.symbol} ${pt.category})`;
+          return (
+            <button
+              key={pt.timeIso}
+              type="button"
+              onClick={() => p.onSelectIndex(idx)}
+              aria-pressed={active}
+              aria-label={label}
+              className="flex min-h-11 items-center justify-center rounded-sm py-3 transition-colors"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2.5 w-full rounded-sm ${dotCls}`}
+              />
+            </button>
+          );
+        })}
+      </div>
     </fieldset>
   );
 }

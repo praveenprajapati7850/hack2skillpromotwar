@@ -6,7 +6,10 @@ import {
   computeCpcbAqi,
   computeCpcbSubIndex,
   computeCpcbSubIndexDetailed,
+  createMutableClock,
+  extractValidAmbientPm25,
   healthAdvisoryForCpcbCategory,
+  systemClock,
   type PollutantKey,
 } from '../../src';
 
@@ -155,5 +158,27 @@ describe('CPCB Trailing Averaged Concentration & Coverage Rules', () => {
 
     const coSeries = [1.11, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18];
     expect(computeAveragedConcentration('co', coSeries).average).toBe(1.15);
+  });
+
+  it('returns valid non-stale PM2.5 and null when PM2.5 is stale or missing', () => {
+    const valid = [buildPollutantMeasurement('pm25', 84.5, 'openmeteo-model')];
+    const stale = [
+      buildPollutantMeasurement('pm25', 84.5, 'openaq-station', { isStale: true }),
+    ];
+
+    expect(extractValidAmbientPm25(valid)).toBe(84.5);
+    expect(extractValidAmbientPm25(stale)).toBeNull();
+    expect(extractValidAmbientPm25([])).toBeNull();
+  });
+
+  it('advances deterministic mutable clocks and exposes finite systemClock timestamps', () => {
+    const mutable = createMutableClock(1_700_000_000_000);
+    mutable.advance(1_500);
+    expect(mutable.nowMs()).toBe(1_700_000_001_500);
+    expect(mutable.nowIso()).toBe('2023-11-14T22:13:21.500Z');
+    mutable.set(1_700_000_010_000);
+    expect(mutable.nowMs()).toBe(1_700_000_010_000);
+    expect(Number.isFinite(systemClock.nowMs())).toBe(true);
+    expect(systemClock.nowIso()).toContain('T');
   });
 });

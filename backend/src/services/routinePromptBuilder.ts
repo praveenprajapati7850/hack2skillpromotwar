@@ -6,19 +6,7 @@ import type {
   RoutineGroundedFacts,
   SupportedLanguage,
 } from '@vayu/shared';
-import {
-  buildGroundedFacts,
-  extractValidAmbientPm25,
-  formatDataFreshnessNote,
-  sanitizeFreeText,
-} from './routineFacts';
-
-export {
-  buildGroundedFacts,
-  extractValidAmbientPm25,
-  formatDataFreshnessNote,
-  sanitizeFreeText,
-};
+import { sanitizeFreeText } from './routineSanitizer';
 
 const LANGUAGE_LABELS: Readonly<Record<SupportedLanguage, string>> = Object.freeze({
   en: 'English',

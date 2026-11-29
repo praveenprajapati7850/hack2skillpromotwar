@@ -27,10 +27,10 @@ export function prepareRoutineInputs(
     sensitivityGroups: profile.sensitivityGroups,
   });
   const currentPm25 = extractValidAmbientPm25(snapshot);
-  const commuteSummary = compareAllCommuteModes(profile.commuteDistanceKm, currentPm25).slice(
-    0,
-    MAX_PROMPT_COMMUTE_MODES,
-  );
+  const commuteSummary = compareAllCommuteModes(
+    profile.commuteDistanceKm,
+    currentPm25,
+  ).slice(0, MAX_PROMPT_COMMUTE_MODES);
   const groundedFacts = buildGroundedFacts(snapshot, analysis, currentPm25, clock);
   const cacheKey = buildRoutineCacheKey(snapshot, profile, modelName);
   const prompt = buildRoutinePrompt({

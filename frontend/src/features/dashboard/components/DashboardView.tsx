@@ -65,8 +65,16 @@ interface DashboardContentProps {
 function DashboardHeaderCards(p: DashboardContentProps & { onPlanner: () => void }) {
   return (
     <>
-      <DashboardWarnings error={p.error} snapshot={p.snapshot} stale={p.snapshotIsStale} />
-      <AqiHeroCard snapshot={p.snapshot} windowAnalysis={p.windowAnalysis} onNavigatePlanner={p.onPlanner} />
+      <DashboardWarnings
+        error={p.error}
+        snapshot={p.snapshot}
+        stale={p.snapshotIsStale}
+      />
+      <AqiHeroCard
+        snapshot={p.snapshot}
+        windowAnalysis={p.windowAnalysis}
+        onNavigatePlanner={p.onPlanner}
+      />
     </>
   );
 }

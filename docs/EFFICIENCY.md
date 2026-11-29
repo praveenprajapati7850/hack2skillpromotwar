@@ -24,4 +24,4 @@ VayuSaathi AI combines single-pass sliding-window calculations ([docs/ALGORITHMS
 - **Race-Safe Snapshot & Routine Fetching**:
   - `useAirQualitySnapshot` and `useDailyRoutine` cancel superseded HTTP requests with `AbortController` and clear stale routines immediately on city switch.
 - **Lightweight SVG Charting & Code Splitting**:
-  - Zero heavy charting libraries (`ForecastChartSvg.tsx` is a pure custom SVG), `React.memo` on presentation components, and lazy route-level feature chunks (`AppRouter.tsx`).
+  - Zero heavy charting libraries (`ForecastChartSvg.tsx` is a pure custom SVG), `React.memo` on presentation components, and manual vendor bundle splitting (`vendor-react`, `vendor-icons`, `vendor-zod`) in `frontend/vite.config.ts`.

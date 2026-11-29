@@ -55,12 +55,22 @@ interface HandlerDeps {
 
 async function runUncachedRoutine(
   d: HandlerDeps,
-  attempt: GeminiAttemptInput,
-  cacheKey: string,
+  prep: ReturnType<typeof prepareRoutineInputs>,
+  snapshot: AirQualitySnapshot,
+  profile: HouseholdProfile,
   bypass: boolean,
 ): Promise<RoutineGenerationResponse> {
+  const attempt: GeminiAttemptInput = {
+    generator: d.generator,
+    prompt: prep.prompt,
+    timeoutMs: d.timeoutMs,
+    snapshot,
+    profile,
+    groundedFacts: prep.groundedFacts,
+  };
   const res = await runGeminiRoutineAttempt(attempt);
-  if (res.generationMode === 'gemini-structured' && !bypass) d.cache.set(cacheKey, res);
+  if (res.generationMode === 'gemini-structured' && !bypass)
+    d.cache.set(prep.cacheKey, res);
   return res;
 }
 
@@ -84,15 +94,7 @@ async function executeRoutine(
       prep.groundedFacts,
     );
   }
-  const attempt: GeminiAttemptInput = {
-    generator: d.generator,
-    prompt: prep.prompt,
-    timeoutMs: d.timeoutMs,
-    snapshot,
-    profile,
-    groundedFacts: prep.groundedFacts,
-  };
-  const task = () => runUncachedRoutine(d, attempt, prep.cacheKey, bypass);
+  const task = () => runUncachedRoutine(d, prep, snapshot, profile, bypass);
   return bypass ? task() : d.coalescer.run(prep.cacheKey, task);
 }
 

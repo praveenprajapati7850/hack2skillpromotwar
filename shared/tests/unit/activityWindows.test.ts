@@ -125,6 +125,25 @@ describe('Forecast Activity Windows', () => {
     expect(single.bestWindow?.avgAqi).toBe(85);
     expect(single.bestWindow?.avgPm25).toBeNull();
   });
+
+  it('returns null bestWindow when all forecast hours lack valid pollutant metrics', () => {
+    const emptyHours = [0, 60, 120].map((m) =>
+      makePoint(m, {
+        estimatedAqi: null,
+        pm25: null,
+        pm10: null,
+        no2: null,
+        o3: null,
+        so2: null,
+        coUgM3: null,
+      }),
+    );
+
+    const res = analyzeForecastActivityWindows(emptyHours, { windowSizeHours: 2 });
+
+    expect(res.bestWindow).toBeNull();
+    expect(res.summaryReason).toContain('No contiguous forecast window');
+  });
 });
 
 describe('Atmospheric Stagnation Assessment', () => {

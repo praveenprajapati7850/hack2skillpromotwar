@@ -1,6 +1,6 @@
 # Scientific & Environmental Methodology
 
-All mathematical models live in `src/lib/compute/` as pure, deterministic TypeScript functions with zero React, DOM, or network dependencies.
+All mathematical models live in `shared/src/compute/` as pure, deterministic TypeScript functions with zero React, DOM, or network dependencies.
 
 ## 1. Indian CPCB National Air Quality Index (NAQI) (`cpcb.ts`)
 

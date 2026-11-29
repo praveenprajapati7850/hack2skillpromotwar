@@ -23,7 +23,7 @@ Both `LocationSelectorModal` and `MobileNavDrawer` use true native HTML `<dialog
 - **Accessible Chart Alternatives**: `frontend/src/components/ForecastChartSvg.tsx` pairs the visual 24-hour SVG chart (`role="img"` with descriptive `aria-label`) with keyboard-focusable hour stepper buttons (`Inspect previous/next forecast hour`), individual hour buttons (`aria-pressed`), and an expandable HTML data table (`ForecastDataTable.tsx`).
 - **Form Labels & Error Alerts**: Every input, select, checkbox, and textarea has an explicit `<label htmlFor>` binding; inline validation and API errors render with `role="alert"`.
 - **Status Independence**: CPCB NAQI categories (`Good`, `Satisfactory`, `Moderate`, `Poor`, `Very Poor`, `Severe`, `Insufficient Data`) always pair visible text labels with color cues.
-- **Reduced Motion**: `frontend/src/index.css` respects `@media (prefers-reduced-motion: reduce)`.
+- **Reduced Motion**: `frontend/src/styles/index.css` respects `@media (prefers-reduced-motion: reduce)`.
 - **Contrast**: Secondary labels and metadata use high-contrast slate tokens (`text-slate-600` / `text-slate-700`) with crisp `focus-visible` teal rings.
 
 ## Automated Accessibility Verification

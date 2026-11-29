@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { buildAirQualitySnapshot } from '../../src/test/builders';
 
 const TABS = [
   'Air Quality',
@@ -9,6 +10,16 @@ const TABS = [
   'What-If Simulator',
   'Community Hub',
 ] as const;
+
+async function mockApiRoutes(page: Page): Promise<void> {
+  const snapshot = buildAirQualitySnapshot();
+  await page.route('**/api/air-quality**', async (route) => {
+    await route.fulfill({ json: snapshot });
+  });
+  await page.route('**/api/locations/search**', async (route) => {
+    await route.fulfill({ json: { results: [], presets: [] } });
+  });
+}
 
 async function verifyTabAndA11y(page: Page, tabLabel: string): Promise<void> {
   await page
@@ -23,6 +34,10 @@ async function verifyTabAndA11y(page: Page, tabLabel: string): Promise<void> {
 }
 
 test.describe('VayuSaathi AI — End-to-End & WCAG 2.2 AA Verification', () => {
+  test.beforeEach(async ({ page }) => {
+    await mockApiRoutes(page);
+  });
+
   test('navigates all 6 modules, searches cities, checks keyboard focus, and passes axe WCAG 2.2 AA', async ({
     page,
   }) => {
@@ -34,9 +49,8 @@ test.describe('VayuSaathi AI — End-to-End & WCAG 2.2 AA Verification', () => {
       Promise.resolve(),
     );
 
-    // Location modal keyboard flow
     await page.getByRole('button', { name: /Change location/i }).click();
-    const searchInput = page.getByLabel(/Search city name/i);
+    const searchInput = page.getByLabel(/Search city or locality/i);
     await expect(searchInput).toBeFocused();
     await searchInput.fill('Beng');
     await page.getByRole('button', { name: /Bengaluru/i }).click();
