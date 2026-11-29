@@ -2,6 +2,31 @@
 
 VayuSaathi AI is a full-stack TypeScript monorepo built for Indian urban households to interpret live and 24-hour forecast air quality under the **Indian CPCB National Air Quality Index (NAQI)** methodology, generate grounded **"Why This, Why Now?"** daily routines, size indoor HEPA air purifiers (CADR/ACH), compare commute operational CO₂ and inhaled PM2.5 trade-offs, run What-If modal-shift simulations, and manage local household clean-air pledges.
 
+## Chosen Vertical
+
+**[Challenge 6] Urban Air Quality Assistant** — turning raw regional pollution measurements and 24-hour meteorological forecasts into explainable, household-calibrated daily clean-air decisions without fabricating clinical safety claims or missing sensor readings.
+
+## Approach and Logic
+
+- **Deterministic Domain Kernel First (`@vayu/shared`)**: All Indian CPCB NAQI sub-index math, `24h` (`>=16h`) and `8h` (`>=6h`) coverage validation, sensitivity-adjusted contiguous activity window ranking, indoor HEPA CADR/mass-balance sizing, commute operational CO₂ and inhaled PM2.5 models, and atmospheric stagnation scoring execute deterministically in pure TypeScript—decoupled from LLM narrative formatting.
+- **Honest Scientific Provenance**: Explicitly separates `official-cpcb-measured` (verified station averages meeting CPCB coverage rules) from `indicative-modelled-estimate` (CAMS forecast averages and single OpenAQ station snapshots), excludes OpenAQ station readings older than 6 hours, and surfaces `Insufficient Data` or `Unavailable` states instead of substituting fabricated defaults.
+- **Grounded AI with Guaranteed Deterministic Fallback**: Routine generation constrains `@google/genai` JSON output to precomputed `RoutineGroundedFacts` across 5 languages (English, Hindi, Marathi, Tamil, Bengali) and seamlessly fails over to a rule-based planner whenever `GEMINI_API_KEY` is unset, rate-limited, timed out, or returns invalid schema output.
+
+## How the Solution Works
+
+1. **Location Discovery (`GET /api/locations/search`)**: Filters 8 built-in major Indian city presets immediately in the browser and merges 250 ms-debounced Open-Meteo geocoding results via a `Map` deduplicator.
+2. **Air-Quality Aggregation (`GET /api/air-quality`)**: The Express 5 backend validates coordinates with Zod, applies Helmet CSP, exact-origin CORS, and per-IP `SlidingWindowRateLimiter`, fetches Open-Meteo CAMS + Weather + optional OpenAQ v3 concurrently (`Promise.all`), and caches snapshots in a bounded SHA-256 `LruTtlCache` with `InFlightCoalescer` stampede protection.
+3. **Grounded Routine Planning (`POST /api/routine/generate`)**: Computes contiguous lower-exposure windows and commute comparisons server-side, sanitizes user context notes (`routineSanitizer.ts`), validates the AI or fallback plan against `PersonalizedPlanSchema`, and returns `"Why This, Why Now?"` decision cards with explicit confidence, assumptions, freshness, and limitations.
+4. **Interactive Client Tools (`@vayu/frontend`)**: Six WCAG 2.2 AA modules (**Air Quality**, **Daily Planner**, **Indoor Air**, **Commute**, **What-If Simulator**, **Community Hub**) backed by split React state/action contexts and versioned `localStorage` persistence.
+
+## Assumptions Made
+
+- **Regional Model Resolution vs. Local Spikes**: Open-Meteo CAMS operates on a regional grid (~40–45 km resolution) and cannot capture hyper-local traffic plumes, construction dust, or waste burning; nearby OpenAQ v3 sensors (25 km radius, <=6h age) refine snapshots as indicative point readings when present.
+- **CPCB NAQI Minimum & Severity Rules**: Computing AQI requires `>=3` non-stale pollutants including `PM2.5` or `PM10`, and Severe sub-indices above `400` extrapolate linearly per CPCB continuation rules capped at `500` with disclosure (see [docs/METHODOLOGY.md](docs/METHODOLOGY.md)).
+- **Indoor Air Steady-State Model**: Indoor PM2.5 scenarios model a well-mixed single room using standard literature envelope infiltration, deposition decay, and cooking fuel emission terms; scenarios are withheld whenever ambient PM2.5 is missing.
+- **Commute Accounting Boundary**: CO₂ deltas cover operational tailpipe/India-grid electricity emissions only (excluding vehicle manufacturing lifecycle), and inhaled PM2.5 uses fixed microenvironment penetration ratios and moderate commuter ventilation rates (`m³/h`).
+- **Informational Guidance Only**: Lower-exposure forecast windows compare hours relative to household sensitivity thresholds and are explicitly disclosed as non-medical environmental guidance.
+
 ## Project Structure
 
 ```text
